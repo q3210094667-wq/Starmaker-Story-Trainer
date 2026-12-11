@@ -88,10 +88,9 @@ Verify a build without touching your saves:
 ```
 src/live-plugin/     LiveTrainer.cs, Data.g.cs (generated), build.ps1
 src/save-editor/     starmaker_save_editor.py, requirements*.txt, build.ps1
-tools/               build_assets.py, gen_char_data.py, dump_chars.py
+tools/               build_assets.py, gen_char_data.py, dump_chars.py, ci.ps1
 data/                gallery_keys.gz (key names only)
 docs/                install / usage / development / troubleshooting (EN + 中文)
-.github/workflows/   CI: python syntax, data-table reproducibility
 ```
 
 ## Documentation

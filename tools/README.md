@@ -6,6 +6,7 @@
 | `gen_char_data.py` | Regenerate `src/live-plugin/Data.g.cs` from the Python character/translation tables. Single source of truth. |
 | `check_data_sync.py` | CI guard: fails if `Data.g.cs` drifted from the Python tables. |
 | `dump_chars.py` | Export the 45-character table to JSON for review. |
+| `ci.ps1` | Local CI: syntax, `Data.g.cs` sync, and a check that no game files or binaries are tracked. |
 
 Typical use:
 

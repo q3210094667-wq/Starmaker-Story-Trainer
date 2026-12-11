@@ -77,7 +77,8 @@ Regenerate the C# mirror:
 python tools\gen_char_data.py
 ```
 
-CI fails if `Data.g.cs` drifts from the Python tables (comments ignored).
+`tools/ci.ps1` fails if `Data.g.cs` drifts from the Python tables (comments
+ignored), and also blocks game files/binaries from being committed.
 
 ## Build matrix
 
@@ -99,7 +100,8 @@ no NuGet, no Unity project needed.
 2. Plugin startup log → `已连接 64 组 / 1926 项`, `角色分支核对：有效 168 / 168 条`.
 3. No-art build → log contains `立绘资源没打包进来（portraits.dat）` and the panel
    still renders placeholders (verified).
-4. `gen_char_data.py` output equals the committed `Data.g.cs` (CI).
+4. `gen_char_data.py` output equals the committed `Data.g.cs` (run
+   `tools/ci.ps1`).
 
 ## Adding a character
 

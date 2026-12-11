@@ -40,7 +40,8 @@ First public, source-only release.
 
 * Source-only layout, no game files or artwork; `.gitignore` blocks them.
 * `build.ps1` for both components with pre-flight validation and clear errors.
-* Artwork and data-table builders (`tools/`), CI guard for table drift.
+* Artwork and data-table builders (`tools/`), local CI guard for table drift
+  (`tools/ci.ps1`).
 * English and Chinese documentation.
 
 ## Earlier internal iterations

@@ -80,10 +80,9 @@ py -3 -m pip install -r src\save-editor\requirements.txt -r src\save-editor\requ
 ```
 src/live-plugin/     实时插件源码 + 构建脚本
 src/save-editor/     存档修改器源码 + 依赖清单 + 构建脚本
-tools/               素材打包、数据表生成、角色导出
+tools/               素材打包、数据表生成、角色导出、本地 CI
 data/                gallery_keys.gz（仅键名清单）
 docs/                安装 / 使用 / 开发 / 排错（中英双语）
-.github/workflows/   CI：Python 语法、数据表可复现性
 ```
 
 ## 文档

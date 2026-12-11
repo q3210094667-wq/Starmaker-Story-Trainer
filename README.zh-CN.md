@@ -92,6 +92,8 @@ docs/                安装 / 使用 / 开发 / 排错（中英双语）
 * [docs/USAGE.zh-CN.md](docs/USAGE.zh-CN.md) — 每个板块与热键 ·
   [English](docs/USAGE.md)
 * [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — 架构、数据表、测试
+* [docs/FAQ.zh-CN.md](docs/FAQ.zh-CN.md) — **全量情况与解决方法**（下载、编译、
+  安装、运行、存档、换机、卸载，70+ 条）· [English](docs/FAQ.md)
 * [docs/TROUBLESHOOTING.zh-CN.md](docs/TROUBLESHOOTING.zh-CN.md) — 面板不显示、
   未连接、缩放、tkinter、占位图 ·
   [English](docs/TROUBLESHOOTING.md)

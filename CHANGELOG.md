@@ -3,6 +3,35 @@
 All notable changes to this project. Versions refer to the two components:
 **plugin** (live trainer) and **editor** (save editor).
 
+## [1.5.1] — 2026-12-11 (build + docs hotfix)
+
+No behaviour change in either binary (plugin still reports `v1.5`, editor `v5.1`);
+this release fixes cross-machine builds and documents every known situation.
+
+### Build scripts
+
+* `src/save-editor/build.ps1`: Python probing now actually creates a Tk root
+  (`Tk() → withdraw → update → destroy`) instead of only `import tkinter`. A
+  Python that imports tkinter but has broken Tcl/Tk data is now rejected with
+  `This Python's tkinter is broken…` instead of producing a windowless exe.
+* Both build scripts: `pip`, `PyInstaller` and `csc` are invoked with
+  `$ErrorActionPreference` temporarily set to `Continue`, so stderr output is no
+  longer turned into a fatal `NativeCommandError` on Windows PowerShell 5.1.
+  Return codes are captured explicitly (`$pyiRc`, `$cscRc`).
+* Renamed `$args` → `$pyiArgs` / `$cscArgs` (no longer shadows the automatic
+  variable). Verified: PS 5.1 and PS 7 both compile the plugin (57,856 B) and
+  build the editor (18.8 MB); `--check` still 10/10.
+
+### Docs
+
+* New `docs/FAQ.md` / `docs/FAQ.zh-CN.md`: 70+ situations across download,
+  build, install, plugin runtime, editor runtime, save safety, new machine,
+  compatibility, uninstall and bug-report contents — each with symptom, cause
+  and fix, quoting the real log/error strings.
+* `docs/USAGE.md` / `docs/USAGE.zh-CN.md`: pre-flight checklist and a
+  17-row troubleshooting quick table linking into the FAQ.
+* README (both languages) links the FAQ; build requirements note PS 5.1 support.
+
 ## [1.5 / 5.1] — 2026-12-11
 
 First public, source-only release.

@@ -55,7 +55,14 @@ if (-not $OutDir) { $OutDir = Join-Path $repo 'dist' }
 # silently build an exe without a GUI.
 function Test-Tk($exe) {
     if (-not $exe) { return $false }
-    try { & $exe -c "import tkinter" 2>$null | Out-Null; return ($LASTEXITCODE -eq 0) } catch { return $false }
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        # Import alone is not enough: a broken Tcl/Tk install imports fine but
+        # cannot create a window, and PyInstaller then drops the GUI silently.
+        & $exe -c "import tkinter;r=tkinter.Tk();r.withdraw();r.update();r.destroy()" 2>$null | Out-Null
+        return ($LASTEXITCODE -eq 0)
+    } catch { return $false } finally { $ErrorActionPreference = $prev }
 }
 if (-not $Python) {
     $cands = @()
@@ -82,44 +89,52 @@ if ($major -lt 3 -or ($major -eq 3 -and $minor -lt 9)) { Fail "Python 3.9+ requi
 
 if (-not $SkipDeps) {
     Info 'Installing dependencies (Pillow, PyInstaller)...'
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'   # pip writes progress to stderr; PS 5.1 would treat that as fatal
     & $Python -m pip install --disable-pip-version-check -q -r (Join-Path $here 'requirements.txt') -r (Join-Path $here 'requirements-build.txt')
-    if ($LASTEXITCODE -ne 0) { Fail 'pip install failed. Use -SkipDeps if the packages are already installed.' }
+    $pipRc = $LASTEXITCODE
+    $ErrorActionPreference = $prev
+    if ($pipRc -ne 0) { Fail 'pip install failed. Use -SkipDeps if the packages are already installed.' }
 }
 
 # ---------- pyinstaller args ----------
-$args = @(
+$pyiArgs = @(
     '-m', 'PyInstaller', '--noconfirm', '--clean',
     '--name', $Name,
     '--distpath', $OutDir,
     '--workpath', (Join-Path $repo 'build\save-editor'),
     '--specpath', (Join-Path $repo 'build')
 )
-if ($Onedir) { $args += '--onedir' } else { $args += '--onefile' }
-$args += '--windowed'
+if ($Onedir) { $pyiArgs += '--onedir' } else { $pyiArgs += '--onefile' }
+$pyiArgs += '--windowed'
 
 $keys = Join-Path $repo 'data\gallery_keys.gz'
 if (Test-Path -LiteralPath $keys) {
-    $args += '--add-data'; $args += "$keys;."
+    $pyiArgs += '--add-data'; $pyiArgs += "$keys;."
 } else {
     Write-Host '[!] data\gallery_keys.gz missing - gallery unlock will fall back to the game folder / be limited.' -ForegroundColor Yellow
 }
 if ($Assets) {
     if (-not (Test-Path -LiteralPath $Assets)) { Fail "Assets not found: $Assets" }
-    $args += '--add-data'; $args += "$Assets;assets"
+    $pyiArgs += '--add-data'; $pyiArgs += "$Assets;assets"
     Info "Embedding artwork: $Assets"
 } else {
     Info 'No -Assets: building without artwork (placeholder portraits, plain backgrounds).'
 }
 if ($Icon) {
     if (-not (Test-Path -LiteralPath $Icon)) { Fail "Icon not found: $Icon" }
-    $args += '--icon'; $args += $Icon
+    $pyiArgs += '--icon'; $pyiArgs += $Icon
 }
-$args += $script
+$pyiArgs += $script
 
 Info 'Running PyInstaller...'
-$pyiOut = & $Python @args 2>&1 | Tee-Object -Variable pyiLines
+$prev = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'   # PyInstaller logs to stderr; PS 5.1 would abort on the first line
+$pyiOut = & $Python @pyiArgs 2>&1 | Tee-Object -Variable pyiLines
+$pyiRc = $LASTEXITCODE
+$ErrorActionPreference = $prev
 $pyiOut | Out-Host
-if ($LASTEXITCODE -ne 0) { Fail "PyInstaller failed with exit code $LASTEXITCODE" }
+if ($pyiRc -ne 0) { Fail "PyInstaller failed with exit code $pyiRc" }
 if (($pyiLines -join "`n") -match 'tkinter installation is broken') {
     Fail "This Python's tkinter is broken, so the exe would have no window. Install the official CPython with tcl/tk, or pass -Python <path-to-good-python>."
 }

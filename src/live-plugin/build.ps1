@@ -99,24 +99,28 @@ if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Force
 $out = Join-Path $OutDir 'StarmakerLiveTrainer.dll'
 if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Force }
 
-$args = @(
+$cscArgs = @(
     '/nologo', '/target:library', '/nostdlib+', '/langversion:9', '/optimize+',
     "/out:$out"
 )
 if ($Portraits) {
     if (-not (Test-Path -LiteralPath $Portraits)) { Fail "Portraits resource not found: $Portraits" }
-    $args += "/resource:$Portraits,StarmakerLive.portraits.dat"
+    $cscArgs += "/resource:$Portraits,StarmakerLive.portraits.dat"
     Info "Embedding portraits: $Portraits"
 } else {
     Info 'No -Portraits given: building without artwork (letter placeholders will be shown).'
 }
-foreach ($r in $refs) { $args += "/r:$(Join-Path $managed $r)" }
-$args += "/r:$bepinexDll"
-$args += (Join-Path $PSScriptRoot 'LiveTrainer.cs')
-$args += (Join-Path $PSScriptRoot 'Data.g.cs')
+foreach ($r in $refs) { $cscArgs += "/r:$(Join-Path $managed $r)" }
+$cscArgs += "/r:$bepinexDll"
+$cscArgs += (Join-Path $PSScriptRoot 'LiveTrainer.cs')
+$cscArgs += (Join-Path $PSScriptRoot 'Data.g.cs')
 
-& $Csc @args
-if ($LASTEXITCODE -ne 0) { Fail "csc failed with exit code $LASTEXITCODE" }
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'   # csc may write to stderr; PS 5.1 treats that as fatal
+& $Csc @cscArgs 2>&1 | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.ToString() } else { $_ } }
+$cscRc = $LASTEXITCODE
+$ErrorActionPreference = $prevEap
+if ($cscRc -ne 0) { Fail "csc failed with exit code $cscRc" }
 Ok "Built: $out ($((Get-Item -LiteralPath $out).Length) bytes)"
 
 # ---------- 4. optional install ---------------------------------------------
@@ -127,3 +131,4 @@ if ($Install) {
     Ok "Installed to: $plugins\StarmakerLiveTrainer.dll"
     Write-Host '    Start the game, the panel opens automatically (F8 toggles).' -ForegroundColor DarkGray
 }
+

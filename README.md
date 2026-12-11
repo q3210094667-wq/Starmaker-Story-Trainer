@@ -100,6 +100,9 @@ docs/                install / usage / development / troubleshooting (EN + 中�
 * [docs/USAGE.md](docs/USAGE.md) — every panel and hotkey (EN) ·
   [中文](docs/USAGE.zh-CN.md)
 * [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — architecture, data tables, tests
+* [docs/FAQ.md](docs/FAQ.md) — **all known situations and fixes** (download, build,
+  install, runtime, saves, new machine, uninstall; 70+ entries) ·
+  [中文](docs/FAQ.zh-CN.md)
 * [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — panel missing, "not
   connected", DPI scaling, tkinter, placeholders (EN) ·
   [中文](docs/TROUBLESHOOTING.zh-CN.md)

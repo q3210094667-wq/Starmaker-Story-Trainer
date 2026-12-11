@@ -5,6 +5,9 @@
 * 插件 — `<游戏目录>\live_trainer.log`、`<游戏目录>\BepInEx\LogOutput.log`
 * 外置 — exe 旁的 `check.log`（`--check` 生成），以及界面弹窗
 
+> 本页讲“为什么”和“怎么判”；**按阶段罗列的全部情况（下载、编译、安装、运行、
+> 存档、换机、卸载，70+ 条）** 见 [FAQ.zh-CN.md](FAQ.zh-CN.md)。
+
 ## 内置插件
 
 ### 面板不出现

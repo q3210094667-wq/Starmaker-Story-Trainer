@@ -5,6 +5,10 @@ Logs first:
 * plugin — `<game>\live_trainer.log`, `<game>\BepInEx\LogOutput.log`
 * editor — `check.log` next to the exe (`--check`), plus dialogs in the UI
 
+> This page explains *why* and *how to diagnose*. For the **stage-by-stage list of
+> every known situation** (download, build, install, runtime, saves, new machine,
+> uninstall; 70+ entries) see [FAQ.md](FAQ.md).
+
 ## Plugin
 
 ### The panel never appears

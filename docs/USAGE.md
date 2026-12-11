@@ -4,6 +4,47 @@
 * [Save editor](#save-editor)
 * [Recommended workflow](#recommended-workflow)
 * [Safety rules](#safety-rules)
+* [Troubleshooting quick table](#troubleshooting-quick-table)
+
+---
+
+## Pre-flight checklist
+
+Tick these before you start; they prevent ~90% of "nothing happens":
+
+1. Game is **1.8B**, 64-bit; BepInEx is **5.4.x x64 (Mono)**, not 6.
+2. The DLL sits at `BepInEx\plugins\StarmakerLiveTrainer.dll` and is not blocked
+   (Properties → Unblock).
+3. The game is **closed** when the editor writes; Steam/OneDrive sync is paused.
+4. The save folder is writable (not under `Program Files`) and you have >1 GB free.
+5. You know where the three logs are: `live_trainer.log`,
+   `BepInEx\LogOutput.log`, `check.log`.
+6. Click "Back up now" once and confirm the backup file exists before editing.
+
+## Troubleshooting quick table
+
+The complete list (70+ entries across download / build / install / runtime / saves /
+new machine / uninstall) is in **[FAQ.md](FAQ.md)**.
+
+| Symptom | Most likely cause | Fix | Details |
+|---|---|---|---|
+| F8 shows no panel | exclusive fullscreen / hotkey taken / no save loaded | borderless window, change hotkey, load a save | [D1](FAQ.md#d1-panel-does-not-appear) |
+| Log says `热键无效` | cfg value is not a KeyCode name | use `F8`/`F7`/`F9`/`F10` | [D2](FAQ.md#d2-热键无效xxx) |
+| "变量太少，继续等待…" | variables not initialised | load a save, or click 重连 | [D4](FAQ.md#d4-变量太少继续等待) |
+| Fewer than 64 groups | not 1.8B / mod conflict | restore 1.8B, remove the mod | [D5](FAQ.md#d5-connected-but-fewer-than-64-groups--1926-items) |
+| Edits revert after loading | plugin edits memory only | write with the editor, or save in-game | [D12](FAQ.md#d12-changes-vanish-after-loading-a-save) |
+| Initials instead of portraits | built without `portraits.dat` | generate with `build_assets.py`, rebuild | [D17](FAQ.md#d17-character-rows-show-an-initial-instead-of-a-portrait) |
+| Story stalls after "all success" | missing prerequisites | Undo, set branches individually, repair | [D13](FAQ.md#d13-all-success-stalls-the-story) |
+| Save not found | never saved / redirected folder | save once in-game, or pick the folder | [E3](FAQ.md#e3-未找到存档请先运行游戏并保存一次) |
+| Write failed | file in use / cloud sync / read-only | close game, pause sync, clear read-only | [E6](FAQ.md#e6-写入失败--file-in-use) |
+| Negative or huge cash | manual edit bypassing the cap | apply a preset, run repair | [E9](FAQ.md#e9-negative-or-astronomical-cash) |
+| Quest both success and failure | conflicting flags | reset the row, or repair | [E10](FAQ.md#e10-a-quest-is-both-success-and-failure--exclusive--shared) |
+| `?` portrait / flat background | assets not embedded | rebuild with `-Assets`; degradation is expected | [E14](FAQ.md#e14-character-portrait-shows-) |
+| `--check` not 10/10 | no real save / read-only folder | save once, read `check.log` | [E22](FAQ.md#e22---check-is-not-1010) |
+| New PC: exe works, no saves | saves live in `LocalLow` | copy `Saves\NANOSAVE_*` | [F2](FAQ.md#f2-saves-did-not-follow-the-exe) |
+| Missing features after a game update | renamed/retyped variables | compare `vars_dump.tsv`, wait for data update | [F4](FAQ.md#f4-features-break-or-group-count-drops-after-a-game-update) |
+| `No Python with tkinter found` | stripped or Store Python | install official CPython with tcl/tk | [B7](FAQ.md#b7-no-python-with-tkinter-found) |
+| `Roslyn csc.exe not found` | no VS build tools | install VS2022 Build Tools | [B3](FAQ.md#b3-roslyn-cscexe-not-found) |
 
 ---
 

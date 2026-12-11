@@ -19,6 +19,10 @@ Two independent tools. Install either or both.
    the official BepInEx releases page (do **not** use BepInEx 6 / IL2CPP — the
    plugin targets Unity Mono).
 3. .NET Framework 4.x (present on Windows 10/11 by default).
+4. **Windows PowerShell 5.1 or PowerShell 7** for building — both are tested
+   since 1.5.1. If scripts are blocked, run
+   `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-all.ps1 -GameDir "..."`.
+   Every build/runtime failure mode is catalogued in [FAQ.md](FAQ.md).
 
 Install BepInEx into the game folder:
 

@@ -19,6 +19,10 @@
    `BepInEx_win_x64_5.4.23.x.zip`。**不要**用 BepInEx 6 / IL2CPP，本插件针对
    Unity Mono 编译。
 3. .NET Framework 4.x（Win10/11 默认自带）。
+4. 构建用 **Windows PowerShell 5.1 或 PowerShell 7 均可**（1.5.1 起两者都实测通过）。
+   执行策略受限时用
+   `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-all.ps1 -GameDir "..."`。
+   所有构建期与运行期异常见 [FAQ.zh-CN.md](FAQ.zh-CN.md)。
 
 把 BepInEx 解压到**包含 `Starmaker Story.exe` 的那个目录**，解压后应是：
 

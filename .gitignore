@@ -1,0 +1,38 @@
+# ---- build output ----
+/dist/
+/build/
+/dist_test/
+*.spec
+
+# ---- per-user artwork bundles: regenerate from YOUR OWN game copy ----
+data/portraits.dat
+data/ui_assets.zip
+assets/ui_assets.zip
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- logs / temp ----
+check.log
+*.log
+*.tmp
+_bg_tmp/
+
+# ---- never commit the game itself ----
+Starmaker Story.exe
+Starmaker Story_Data/
+BepInEx/
+doorstop_config.ini
+winhttp.dll
+NANOSAVE_*/
+Saves/
+
+# ---- OS / editor ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
